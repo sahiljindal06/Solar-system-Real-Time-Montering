@@ -1,0 +1,149 @@
+<!-- The provided code is an HTML document that defines the structure and styling for a webpage related
+to the Solar System using Three.js. Here's a breakdown of what the code does: -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Solar System — Upgraded (Three.js)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Smooth fade-in and glow for panels */
+#uiPanel, #infoPanel {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  transition: all 0.4s ease;
+  animation: fadeIn 1s ease forwards;
+}
+
+#uiPanel {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#infoPanel {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Buttons */
+button {
+  background: linear-gradient(145deg, #0077ff, #00ccff);
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(145deg, #00ccff, #0077ff);
+}
+
+/* Range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 150px;
+  height: 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #0077ff, #00ccff);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
+  transition: 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: #00ccff;
+  transform: scale(1.1);
+}
+
+/* Info panel fade in/out */
+#infoPanel {
+  opacity: 0;
+  transform: translateY(-15px);
+  animation: slideIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Table styling in info panel */
+#infoPanel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+#infoPanel td {
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+}
+
+#infoPanel td:first-child {
+  font-weight: 600;
+  color: #00ccff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  #uiPanel {
+    left: 8px;
+    top: 8px;
+    max-width: 240px;
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  #infoPanel {
+    right: 8px;
+    top: 8px;
+    max-width: 240px;
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+
+      html, body { height: 100%; margin: 0; font-family: Arial, sans-serif; overflow: hidden; }
+      #uiPanel, #infoPanel { box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+      @media (max-width: 700px) {
+        #uiPanel { left: 8px; top: 8px; max-width: 220px; padding: 8px; font-size: 13px; }
+        #infoPanel { right: 8px; top: 8px; max-width: 220px; padding: 8px; font-size: 13px; }
+      }
+    </style>
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
